@@ -1,0 +1,425 @@
+\documentclass[12pt]{report}
+
+% -------------------------------
+% PACKAGES
+% -------------------------------
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{times}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[nottoc]{tocbibind}
+\usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=99,giveninits=true]{biblatex}
+
+% ---- Reference list formatting ----
+% Author names as Last, F.
+\DeclareNameAlias{default}{family-given}
+% Title in single quotes
+\DeclareFieldFormat*{title}{\textquoteleft#1\textquoteright}
+% Pages as pp.X-Y
+\DeclareFieldFormat{pages}{pp\adddot\addspace#1}
+% Label as "1." without brackets
+\DeclareFieldFormat{labelnumberwidth}{#1\adddot}
+
+% Custom driver: journal articles
+\DeclareBibliographyDriver{article}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author}%
+  \setunit*{\addspace}%
+  \printtext[parens]{\printfield{year}}%
+  \setunit{\addspace}%
+  \usebibmacro{title}%
+  \setunit{\addcomma\addspace}%
+  \printfield{journaltitle}%
+  \setunit{\addcomma\addspace}%
+  \printfield{volume}%
+  \setunit{\addcomma\addspace}%
+  \usebibmacro{pages}%
+  \usebibmacro{finentry}}
+
+% Custom driver: conference papers
+\DeclareBibliographyDriver{inproceedings}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author}%
+  \setunit*{\addspace}%
+  \printtext[parens]{\printfield{year}}%
+  \setunit{\addspace}%
+  \usebibmacro{title}%
+  \setunit{\addcomma\addspace}%
+  \printfield{booktitle}%
+  \setunit{\addcomma\addspace}%
+  \usebibmacro{pages}%
+  \usebibmacro{finentry}}
+
+% Custom driver: misc / preprints
+\DeclareBibliographyDriver{misc}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author}%
+  \setunit*{\addspace}%
+  \printtext[parens]{\printfield{year}}%
+  \setunit{\addspace}%
+  \usebibmacro{title}%
+  \setunit{\addcomma\addspace}%
+  \printfield{howpublished}%
+  \usebibmacro{finentry}}
+
+\addbibresource{samplebib.bib}
+
+\setstretch{1.5}
+
+% Match the uppercase heading style seen in the sample report.
+\titleformat{\chapter}[display]
+	{\normalfont\bfseries\centering\Large}
+	{\MakeUppercase{\chaptertitlename\ \thechapter}}
+	{0.5em}
+	{\MakeUppercase}
+\titleformat{\section}
+	{\normalfont\bfseries\large}
+	{\thesection}
+	{0.8em}
+	{\MakeUppercase}
+\titleformat{\subsection}
+	{\normalfont\bfseries\normalsize}
+	{\thesubsection}
+	{0.8em}
+  {}
+
+% Optional natbib-like aliases for convenience.
+\let\citep\parencite
+\let\citet\textcite
+
+\begin{document}
+
+% ==================================================
+% TITLE PAGE
+% ==================================================
+\begin{titlepage}
+\centering
+
+\vspace*{0.2cm}
+
+{\large \textbf{\uppercase{ATTENTION-BASED HUMAN ACTIVITY RECOGNITION USING VISION TRANSFORMERS}}}\\[0.6cm]
+
+
+{\large \textbf{A PROJECT REPORT}}\\[0.55cm]
+
+{\large \textit{Submitted by}}\\[0.35cm]
+
+{\large \textbf{XXX}}\\[0.25cm]
+{\large \textbf{YYY}}\\[0.55cm]
+
+{\large \textit{in partial fulfillment for the award of the degree}}\\[0.1cm]
+{\large \textit{of}}\\[0.45cm]
+
+{\large \textbf{BACHELOR OF ENGINEERING}}\\[0.35cm]
+
+{\large \textbf{IN}}\\[0.25cm]
+
+{\large \textbf{COMPUTER SCIENCE AND ENGINEERING }}\\[0.2cm]
+{\large \textbf{(ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)}}\\[0.45cm]
+
+\includegraphics[width=0.16\textwidth]{college_logo.png}
+
+\vspace{0.4cm}
+
+{\large \textbf{EASWARI ENGINEERING COLLEGE,}}\\[0.3cm]
+{\large \textbf{(AN AUTONOMOUS INSTITUTION)}}\\[0.35cm]
+{\large \textbf{AFFILIATED TO ANNA UNIVERSITY, CHENNAI}}\\[0.75cm]
+
+{\large \textbf{APRIL 2026}}
+
+\end{titlepage}
+
+% ==================================================
+% BONAFIDE CERTIFICATE
+% ==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\begin{tabular}{@{}m{0.17\textwidth}@{\hspace{0.4cm}}m{0.69\textwidth}@{}}
+\centering\includegraphics[width=0.15\textwidth]{college_logo.png} &
+\begin{minipage}[c][2.8cm][c]{\linewidth}
+\centering
+{\large \textbf{EASWARI ENGINEERING COLLEGE}}\\[0.2cm]
+{\large \textbf{(AN AUTONOMOUS INSTITUTION)}}\\
+\vspace{0.8cm}
+{\large \textbf{BONAFIDE CERTIFICATE}}
+\end{minipage}
+\end{tabular}
+\end{center}
+
+\vspace{1cm}
+
+Certified that this project report ``\textbf{ATTENTION-BASED HUMAN ACTIVITY RECOGNITION USING VISION TRANSFORMERS}'' is the bonafide work of ``\textbf{XXX and YYY}'' who carried out the project work under my supervision.
+
+\vspace{3.4cm}
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{0.44\textwidth} p{0.44\textwidth}}
+\textbf{SIGNATURE} & \textbf{SIGNATURE} \\
+Dr.Y.JUSTIN DHAS M.Tech,Ph.D., & ZZZ \\
+\textbf{HEAD OF THE DEPARTMENT} & \textbf{SUPERVISOR} \\
+Department of CSE (AI \& ML) & Assistant Professor \\
+Easwari Engineering College, & Department of CSE (AI \& ML) \\
+Ramapuram, Chennai -- 600089 & Easwari Engineering College, \\
+ & Ramapuram, Chennai -- 600089 \\
+\end{tabular*}
+
+\vfill
+\end{titlepage}
+
+% ==================================================
+% VIVA VOCE CERTIFICATE
+% ==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\begin{tabular}{@{}m{0.17\textwidth}@{\hspace{0.4cm}}m{0.69\textwidth}@{}}
+\centering\includegraphics[width=0.15\textwidth]{college_logo.png} &
+\begin{minipage}[c][2.8cm][c]{\linewidth}
+\centering
+{\large \textbf{EASWARI ENGINEERING COLLEGE}}\\[0.2cm]
+{\large \textbf{(AN AUTONOMOUS INSTITUTION)}}\\
+\vspace{0.8cm}
+{\Large \textbf{Certificate of Viva-Voce Examination}}
+\end{minipage}
+\end{tabular}
+\end{center}
+
+\vspace{1.0cm}
+
+This is to certify that the Viva Voce Examination of the Project Work entitled ``ATTENTION-BASED HUMAN ACTIVITY RECOGNITION USING VISION TRANSFORMERS'' submitted by XXX (Reg. No. 310678148300) and YYY (Reg. No. 310622348600) in partial fulfillment of the requirements for the award of the degree of BACHELOR OF ENGINEERING was conducted on \rule{2cm}{0.4pt} in the Department of COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING), Easwari Engineering College, Ramapuram, Chennai.
+
+\vspace{4.2cm}
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{0.42\textwidth} p{0.32\textwidth}}
+\textbf{Internal Examiner} & \textbf{External Examiner} \\
+Name: & Name: \\
+Designation: & Designation: \\
+
+\end{tabular*}
+
+\vspace{1.5cm}
+
+Date:
+
+\vfill
+\end{titlepage}
+
+% ==================================================
+% FRONT MATTER
+% ==================================================
+\setstretch{1.5}
+\pagenumbering{roman}
+
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+This project studies attention-based human activity recognition using vision transformers for video understanding tasks. The work focuses on the need for models that can capture both spatial structure and temporal context while remaining suitable for practical activity recognition systems. The report reviews representative deep learning approaches, identifies computational and data-related limitations in existing methods, and presents a modular pipeline covering preprocessing, feature extraction, and classification. The methodology emphasizes normalized video inputs, spatiotemporal representation learning, and softmax-based activity prediction. Results are summarized using standard evaluation metrics such as accuracy, precision, and recall, with discussion centered on model behavior, practical tradeoffs, and scope for further improvement.
+
+
+\newpage
+
+\listoffigures
+
+\newpage
+
+\listoftables
+
+\newpage
+
+% ==================================================
+% TABLE OF CONTENTS (INDEX PAGE)
+% ==================================================
+\tableofcontents
+\newpage
+
+% ==================================================
+% MAIN CONTENT
+% ==================================================
+\pagenumbering{arabic}
+
+% -------------------------------
+\chapter{INTRODUCTION}
+
+\section{BACKGROUND OF THE STUDY}
+Human activity recognition is a core problem in computer vision that aims to identify semantic actions performed by people in image sequences or videos. The problem lies at the intersection of visual representation learning, temporal modeling, and decision making, where a system must distinguish subtle motion cues while remaining robust to viewpoint, background, and illumination changes. Vision transformers have recently attracted attention in this area because their attention mechanism can model long-range dependencies more flexibly than conventional local operators. This makes them a strong candidate for activity recognition tasks that require both spatial understanding and temporal awareness.
+
+\section{APPLICATIONS}
+Accurate human activity recognition supports a wide range of practical systems. In surveillance, it can help detect suspicious events and improve automated monitoring. In healthcare, it can assist with patient activity tracking, fall detection, and rehabilitation assessment. In smart environments and industrial automation, activity recognition can improve human-machine interaction, safety monitoring, and workflow analysis. These applications highlight why reliable recognition of human actions remains an important and active research problem.
+
+\section{MOTIVATION}
+The motivation for this work comes from the limitations of existing activity recognition systems. Many current methods either depend on computationally expensive architectures, require very large training datasets, or struggle to generalize across varied scenes and motion patterns. A model that captures discriminative spatial and temporal information while retaining architectural flexibility is therefore desirable. Attention-based vision transformer models offer a promising direction because they can selectively focus on informative regions and temporal relationships in the input data.
+
+\section{PROBLEM CONTEXT}
+Although deep learning has improved activity recognition performance substantially, existing approaches often involve tradeoffs between accuracy, efficiency, and scalability. CNN-based pipelines may be effective for local feature extraction, but they can be limited when modeling long-range dependencies in videos. Transformer-inspired methods address some of these issues, yet they may still require careful design to handle computation and data requirements effectively. This context motivates the present study of an attention-based framework for human activity recognition.
+
+\section{SCOPE AND LIMITATIONS}
+This report focuses on attention-based human activity recognition using a vision transformer oriented pipeline. The scope includes data preprocessing, feature extraction, classification, and performance evaluation using standard metrics. The work is limited by factors such as dataset selection, available computational resources, model complexity, and the assumptions made during training and evaluation. It does not attempt to cover all possible activity recognition architectures or real-time deployment constraints in full depth.
+
+\section{ORGANIZATION OF THE REPORT}
+Chapter 1 introduces the problem, motivation, applications, and scope of the study. Chapter 2 reviews related work, compares representative methods, and identifies the research gap. Chapter 3 presents the problem statement, proposed methodology, architecture, and core modules. Chapter 4 describes implementation-oriented details and the experimental workflow. Chapter 5 reports the dataset, evaluation metrics, results, and discussion. Chapter 6 concludes the work, summarizes the contributions, and outlines future directions.
+
+% -------------------------------
+\chapter{RELATED WORK}
+
+\section{REVIEW OF EXISTING WORK}
+Recent advancements in deep learning have significantly improved human activity recognition tasks. Simonyan and Zisserman proposed a two-stream convolutional network that captures both spatial and temporal information, achieving strong performance on video datasets \parencite{vggnet}. Carreira and Zisserman later introduced the I3D model, which extends 2D convolutional networks into 3D and improves spatiotemporal feature extraction for video understanding \parencite{har}. More recently, Vaswani et al. demonstrated the effectiveness of attention mechanisms in sequence modeling, a contribution that strongly influenced transformer-based approaches for visual recognition \parencite{transformer}. Despite these advances, many state-of-the-art methods remain computationally expensive and depend on large-scale annotated data.
+
+\section{COMPARATIVE ANALYSIS}
+Table \ref{tab:comparison-existing-methods} compares representative methods commonly discussed in the literature.
+
+\begin{table}[h]
+\centering
+\caption{Comparison of Existing Methods}
+\label{tab:comparison-existing-methods}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Method & Dataset & Accuracy & Limitation \\
+\hline
+Two-Stream CNN & UCF101 & 88\% & High computation \\
+I3D Model & HMDB51 & 74\% & Requires large data \\
+Transformer-based & Kinetics & 78\% & Memory intensive \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{RESEARCH GAP}
+The reviewed literature shows that strong recognition performance often comes at the cost of higher memory usage, heavier computation, and greater data dependence. Existing studies do not fully resolve the challenge of building an architecture that can model long-range dependencies effectively while remaining practical for constrained training settings. This gap motivates the study of attention-based human activity recognition using a vision transformer pipeline that balances expressive representation learning with a structured modular design.
+
+% -------------------------------
+\chapter{METHODOLOGY}
+
+\section{PROBLEM DEFINITION}
+The problem addressed in this report is the recognition of human activities from visual data using an attention-based learning framework. The objective is to map an input sequence or processed video representation to a correct activity label while handling intra-class variation, background clutter, and temporal complexity. The problem is derived directly from the identified research gap, where existing systems may be accurate but computationally demanding or insufficiently robust across varied action patterns.
+
+\section{PROPOSED METHODOLOGY}
+The proposed methodology follows a structured pipeline that begins with input acquisition and preprocessing, followed by feature extraction and final classification. First, raw video frames are prepared through operations such as resizing, normalization, and formatting into a model-compatible representation. Next, the network learns informative spatial and temporal patterns using attention-guided representations. Finally, the extracted features are mapped to activity classes through a classification layer. This step-by-step approach ensures that the system remains interpretable at the module level while supporting end-to-end learning.
+
+\section{SYSTEM ARCHITECTURE}
+Figure \ref{fig:system-architecture} summarizes the high-level structure of the proposed system.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{sample_architecture.png}
+\caption{Proposed System Architecture}
+\label{fig:system-architecture}
+\end{figure}
+
+The architecture consists of an input preprocessing stage, a feature learning stage driven by attention-based representations, and an output stage that produces the final activity label. Each block contributes to reducing noise, improving representation quality, and supporting accurate prediction.
+
+\section{MODULE DESCRIPTION}
+The core modules of the system are described below.
+\subsection{Preprocessing Module}
+This module prepares the raw input data by performing operations such as resizing and normalization. Normalization ensures that pixel values are scaled to a standard range, which improves optimization stability and model convergence.
+
+\begin{equation}
+x' = \frac{x - \mu}{\sigma}
+\end{equation}
+
+In this expression, $x$ denotes the original input, $\mu$ is the mean, and $\sigma$ is the standard deviation used for normalization.
+
+\subsection{Feature Extraction Module}
+This module extracts meaningful representations from the input using learned filters and attention-based encoding. A convolution operation can be used at an early stage to capture local spatial patterns before higher-level transformer processing.
+
+\begin{equation}
+f_{i,j} = \sum_m \sum_n x_{i+m, j+n} \cdot w_{m,n}
+\end{equation}
+
+Here, $x$ represents the input feature map and $w$ denotes the convolution kernel. A nonlinear activation may then be applied as
+
+\begin{equation}
+a = \max(0, z)
+\end{equation}
+
+which corresponds to the ReLU activation and helps the model learn complex decision boundaries.
+
+\subsection{Classification Module}
+This module maps extracted features to output classes using a softmax layer.
+
+\begin{equation}
+P(y_i) = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}
+\end{equation}
+
+In this equation, $P(y_i)$ is the probability of class $i$, $z_i$ is the score for that class, and $K$ is the total number of classes. A common optimization objective is the cross-entropy loss given by
+
+\begin{equation}
+Loss = -\sum_{i=1}^{K} y_i \log(\hat{y}_i)
+\end{equation}
+
+where $y_i$ is the ground-truth label indicator and $\hat{y}_i$ is the predicted probability for class $i$.
+% -------------------------------
+\chapter{IMPLEMENTATION}
+
+\section{EXPERIMENTAL SETUP}
+The experimental setup should document the dataset split, preprocessing configuration, training parameters, and evaluation protocol used for the proposed activity recognition model. Important implementation details include input resolution, normalization settings, optimizer choice, learning rate schedule, batch size, and hardware constraints. Presenting these settings clearly improves reproducibility and helps relate reported performance to the computational resources available during the study.
+
+\section{MODULE IMPLEMENTATION}
+The implementation follows the modular design introduced in the methodology chapter, with each stage responsible for a specific transformation of the input data before classification.
+
+
+
+% -------------------------------
+\chapter{RESULTS AND ANALYSIS}
+
+\section{DATASET DESCRIPTION}
+The dataset description should summarize the data source, number of samples, class distribution, and preprocessing steps used before training and evaluation. For human activity recognition, it is important to state whether the data consists of trimmed clips, frame sequences, or pre-extracted representations, and to explain how the samples are split across training, validation, and testing. These details directly affect both performance interpretation and reproducibility.
+
+\section{PERFORMANCE METRICS}
+The performance of the proposed model is evaluated using standard classification metrics. Accuracy is defined as
+
+\begin{equation}
+Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+
+where $TP$, $TN$, $FP$, and $FN$ denote true positives, true negatives, false positives, and false negatives respectively. Precision and recall complement accuracy by showing how well the model handles false alarms and missed detections.
+
+\section{RESULTS}
+Table \ref{tab:model-performance} summarizes a representative set of performance values for the model.
+
+\begin{table}[h]
+\centering
+\caption{Model Performance}
+\label{tab:model-performance}
+\begin{tabular}{|c|c|}
+\hline
+Metric & Value \\ \hline
+Accuracy & 85\% \\ \hline
+Precision & 83\% \\ \hline
+Recall & 82\% \\ \hline
+\end{tabular}
+\end{table}
+
+The reported values indicate that the model is able to learn meaningful activity representations while maintaining balanced predictive behavior across multiple classes. The result discussion should connect these values to the design choices made in preprocessing, representation learning, and classification.
+
+\section{DISCUSSION}
+The results suggest that attention-based human activity recognition can provide competitive performance while offering a flexible framework for modeling spatial and temporal dependencies. The observed behavior should be interpreted in relation to dataset size, action complexity, and computational budget. Rather than repeating raw metric values, the discussion should focus on trends, tradeoffs, and how the proposed approach compares with earlier methods in terms of both representational strength and practical constraints.
+
+% -------------------------------
+\chapter{CONCLUSION AND FUTURE WORK}
+
+\section{CONCLUSION}
+This report presented an attention-based approach to human activity recognition using vision transformers. The study framed the problem, reviewed major prior methods, identified a research gap, and organized the solution as a sequence of preprocessing, feature extraction, and classification stages. The overall findings indicate that attention-guided representations are well suited to modeling the spatial and temporal relationships required for activity recognition.
+
+\section{CONTRIBUTIONS}
+The main contribution of this work is the consolidation of an interpretable pipeline for human activity recognition built around modern attention mechanisms. The report also provides a comparative review of prior methods, formulates the problem in a structured way, and documents equations, metrics, and result presentation patterns that can support future implementation and evaluation.
+
+\section{FUTURE WORK}
+Future work can explore larger and more diverse datasets, improved temporal tokenization strategies, hybrid CNN-transformer architectures, and optimization techniques that reduce training cost. Additional extensions may include real-time inference, deployment on edge devices, and robustness evaluation under occlusion, viewpoint variation, and domain shift.
+
+% ==================================================
+% APPENDIX
+% ==================================================
+\appendix
+\chapter{Sample Code / Additional Data}
+This appendix can be used to include implementation snippets, extended result tables, additional figures, or dataset-specific notes that support the main discussion without interrupting the flow of the report.
+
+% ==================================================
+% REFERENCES
+% ==================================================
+\printbibliography[title={REFERENCES}]
+
+\end{document}
